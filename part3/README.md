@@ -1,6 +1,6 @@
 # SRE Assessment – Part 3: Autoscaling and Operations
 
-Extend the inference service from Part 2 with a custom autoscaling controller, admission control
+Extend the inference service from Part 2 with a custom autoscaling controller and admission control,
 then show that the system behaves correctly under failure.
 
 Everything runs on the same EKS cluster (`hai-dev-external-use1-eks`) as Part 2, in your own
