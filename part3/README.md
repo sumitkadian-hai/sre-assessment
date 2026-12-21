@@ -1,7 +1,7 @@
 # SRE Assessment – Part 3: Autoscaling and Operations
 
 Extend the inference service from Part 2 with a custom autoscaling controller, admission control
-and a CI pipeline, then show that the system behaves correctly under failure.
+then show that the system behaves correctly under failure.
 
 Everything runs on the same EKS cluster (`hai-dev-external-use1-eks`) as Part 2, in your own
 namespace. Start from your Part 2 solution (or from a working version provided by the interviewer).
@@ -32,11 +32,6 @@ RBAC, and include unit tests for the decision logic.
 Limit concurrent requests per pod (configurable, default 20). Reject the excess with HTTP `429`
 and a `Retry-After` header. Release capacity on completion or failure. No unbounded queue.
 
-### 3. CI
-Create a GitHub Actions workflow that runs lint and unit tests, builds the images, and validates
-the Kubernetes manifests and Helm charts without needing cluster access. The pipeline must fail
-when validation fails. No cloud credentials are required.
-
 ## Scenarios to demonstrate
 
 | Scenario | Expected result |
@@ -60,7 +55,7 @@ when validation fails. No cloud credentials are required.
 
 ## Deliverables
 
-- Controller source and tests, manifests, RBAC and the CI workflow
+- Controller source and tests, manifests and RBAC
 - Load generator and the commands used to reproduce each scenario
 - `README` covering architecture, assumptions and known limitations
 
