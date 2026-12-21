@@ -3,7 +3,8 @@
 Extend the inference service from Part 2 with a custom autoscaling controller, admission control
 and a CI pipeline, then show that the system behaves correctly under failure.
 
-Start from your Part 2 solution (or from a working version provided by the interviewer).
+Everything runs on the same EKS cluster (`hai-dev-external-use1-eks`) as Part 2, in your own
+namespace. Start from your Part 2 solution (or from a working version provided by the interviewer).
 
 ## Tasks
 
@@ -32,9 +33,9 @@ Limit concurrent requests per pod (configurable, default 20). Reject the excess 
 and a `Retry-After` header. Release capacity on completion or failure. No unbounded queue.
 
 ### 3. CI
-Create a GitHub Actions workflow that runs lint and unit tests, builds the images, starts a
-temporary Kind or Minikube cluster, deploys the app and controller, runs integration tests, and
-cleans up. The pipeline must fail when validation fails. No registry or cloud credentials needed.
+Create a GitHub Actions workflow that runs lint and unit tests, builds the images, and validates
+the Kubernetes manifests and Helm charts without needing cluster access. The pipeline must fail
+when validation fails. No cloud credentials are required.
 
 ## Scenarios to demonstrate
 
@@ -63,6 +64,6 @@ cleans up. The pipeline must fail when validation fails. No registry or cloud cr
 - Load generator and the commands used to reproduce each scenario
 - `README` covering architecture, assumptions and known limitations
 
-Whatever you complete in the time available is fine; prioritize a working core. The session ends
+Clean up everything you created in the cluster when you are done. Whatever you complete in the time available is fine; prioritize a working core. The session ends
 with a discussion of your design choices, failure handling, and how you would adapt this for a
 production cloud environment.

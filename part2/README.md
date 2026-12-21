@@ -1,17 +1,26 @@
 # SRE Assessment – Part 2: Build and Deploy an Inference Service
 
-Build a simple inference API in Python or Go, containerize it, and run it on a local Kubernetes
-cluster with monitoring. No real AI model, GPU or cloud account is needed; inference is simulated.
+Build a simple inference API in Python or Go, containerize it, and run it on the provided EKS
+cluster with monitoring. No real AI model or GPU is needed; inference is simulated.
+
+## Environment
+
+| Item | Value |
+|---|---|
+| AWS account | `267524938644` |
+| Region | `us-east-1` |
+| EKS cluster | `hai-dev-external-use1-eks` |
+| Container registry | ECR repository `dev_external` in the account above |
 
 ## Prerequisites
 
-Install before the session: Docker, `kubectl`, Git, one of Minikube / Kind / K3d, and Python or Go.
-Recommended: 16 GB RAM and 4 CPU cores. You may use Google and AI tools.
+Install before the session: Docker, `kubectl`, `helm`, AWS CLI, Git, and Python or Go.
+You may use Google and AI tools.
 
 ## Tasks
 
-### 1. Local cluster
-- Create a reproducible local Kubernetes cluster and a dedicated namespace.
+### 1. Cluster setup
+- Create a dedicated namespace on the EKS cluster. Use your own name so it does not clash with others.
 - Configure resource requests, limits and a namespace resource quota.
 
 ### 2. Inference API
@@ -37,7 +46,7 @@ Requirements:
   and a sample Secret (no real credentials in Git).
 
 ### 4. Monitoring
-Install Prometheus (locally or in the cluster) and scrape every pod. Expose these metrics:
+Install Prometheus in your namespace and scrape every pod. Expose these metrics:
 
 | Metric | Type |
 |---|---|
@@ -63,6 +72,8 @@ Provide a repeatable script or tool that sends concurrent requests to the servic
 - Application source, Dockerfile, Kubernetes manifests and monitoring configuration
 - Load generator and tests
 - `README` with prerequisites, setup, test and cleanup commands, architecture and assumptions
+
+Clean up everything you created in the cluster when you are done.
 
 Completing every item is not required. Prioritize a working core. After the exercise there is a
 30–40 minute discussion about your implementation.
