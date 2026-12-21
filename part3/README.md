@@ -4,7 +4,7 @@ Extend the inference service from Part 2 with a custom autoscaling controller an
 then show that the system behaves correctly under failure.
 
 Everything runs on the same EKS cluster (`hai-dev-external-use1-eks`) as Part 2, in your own
-namespace. Prometheus is provided (see Part 2). Start from your Part 2 solution (or from a working version provided by the interviewer).
+namespace. Use the Prometheus already installed on the cluster (see the Environment table in Part 2). Start from your Part 2 solution (or from a working version provided by the interviewer).
 
 ## Tasks
 
