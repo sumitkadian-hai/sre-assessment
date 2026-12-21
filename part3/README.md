@@ -46,13 +46,6 @@ and a `Retry-After` header. Release capacity on completion or failure. No unboun
 | Insufficient cluster resources | Explain the pending pods and the capacity limit |
 | Fluctuating traffic | No uncontrolled oscillation |
 
-## Extra credit (optional)
-
-- Deploy the application with Terraform
-- Secret management with Vault or OpenBao
-- Grafana dashboards, NetworkPolicies, container vulnerability scanning
-- Priority-aware admission or scheduling for multiple workload classes
-
 ## Deliverables
 
 - Controller source and tests, manifests and RBAC
