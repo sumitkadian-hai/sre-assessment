@@ -11,6 +11,7 @@ cluster with monitoring. No real AI model or GPU is needed; inference is simulat
 | Region | `us-east-1` |
 | EKS cluster | `hai-dev-external-use1-eks` |
 | Container registry | ECR repository `dev_external` in the account above |
+| Prometheus (provided) | `http://prometheus-server.monitoring.svc.cluster.local` |
 
 ## Prerequisites
 
@@ -46,7 +47,7 @@ Requirements:
   and a sample Secret (no real credentials in Git).
 
 ### 4. Monitoring
-Install Prometheus in your namespace and scrape every pod. Expose these metrics:
+Prometheus is already installed. Make it scrape every pod of your service. Expose these metrics:
 
 | Metric | Type |
 |---|---|
