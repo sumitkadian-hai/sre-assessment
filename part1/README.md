@@ -13,14 +13,14 @@ Application Load Balancer, and publish it under a DNS name.
 | ECR image | `267524938644.dkr.ecr.us-east-1.amazonaws.com/dev_external:http-echo-1.0.0` |
 | Route53 hosted zone | `dev-external.hippocraticdev.com` (`Z04325922EG4WK9EN1DU9`) |
 | ACM certificate | `*.dev-external.hippocraticdev.com` (us-east-1) |
-| ALB security group | `sg-0ca3ab43bd5000c58` (`http-echo-alb-candidate`) |
+| ALB security group | `sg-0e184ec2d37377093` (`http-echo-alb-candidate`) |
 
 ## Tasks
 
 1. Deploy the ECR image to the cluster using a Helm chart.
 2. Configure an internet-facing Application Load Balancer through the chart's Ingress.
    - Serve HTTPS using the existing ACM certificate.
-   - Attach the security group `sg-0ca3ab43bd5000c58` to the ALB.
+   - Attach the security group `sg-0e184ec2d37377093` to the ALB.
 3. Configure health checks (readiness and liveness probes) and resource requests and limits.
 4. Create the DNS record with Terraform: `<your-name>.dev-external.hippocraticdev.com`
    pointing to the ALB.
